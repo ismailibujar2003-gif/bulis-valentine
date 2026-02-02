@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine?</title>
+<style>
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: Arial, sans-serif;
+background: pink;
+}
+.box {
+background: white;
+padding: 30px;
+border-radius: 15px;
+text-align: center;
+}
+button {
+padding: 10px 20px;
+font-size: 18px;
+margin: 10px;
+border-radius: 10px;
+border: none;
+cursor: pointer;
+}
+#yes {
+background: #ff4d6d;
+color: white;
+}
+#no {
+position: absolute;
+}
+.flower {
+position: absolute;
+font-size: 30px;
+animation: pop 1s forwards;
+}
+@keyframes pop {
+from { transform: scale(0); opacity: 1; }
+to { transform: scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1>Will u please be my Valentine? 💖</h1>
+<button id="yes">Yes 🌹</button>
+<button id="no">No 😢</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+noBtn.style.left = Math.random() * window.innerWidth + "px";
+noBtn.style.top = Math.random() * window.innerHeight + "px";
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+for (let i = 0; i < 20; i++) {
+const f = document.createElement("div");
+f.className = "flower";
+f.innerText = "🌸";
+f.style.left = Math.random() * window.innerWidth + "px";
+f.style.top = Math.random() * window.innerHeight + "px";
+document.body.appendChild(f);
+setTimeout(() => f.remove(), 1000);
+}
+});
+</script>
+
+</body>
+</html>
